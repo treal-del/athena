@@ -76,10 +76,10 @@ def schedule_page() -> None:
     if commitments:
         for c in commitments:
             with st.container(border=True):
-                st.write(f"**{c.title}**")
+                st.write(f"⚠️ **{c.title}**")
                 st.caption(
-                    f"{c.start_dt[:16]} \\u2013 {c.end_dt[:16]}"
-                    + (f" \\u00b7 source: {c.source}" if c.source else "")
+                    f"{c.start_dt[:16]} – {c.end_dt[:16]}"
+                    + (f" · source: {c.source}" if c.source else "")
                 )
     else:
         st.info("No fixed commitments yet.")
@@ -148,7 +148,7 @@ def _render_schedule(result: ScheduleResult) -> None:
     if result.conflicts:
         st.error("Conflicts detected:")
         for conflict in result.conflicts:
-            st.write("\\u26a0\\ufe0f " + conflict)
+            st.write("⚠️ " + conflict)
     if result.unscheduled:
         st.warning(
             "Some tasks could not be fully scheduled before their deadline: "
@@ -160,10 +160,10 @@ def _render_schedule(result: ScheduleResult) -> None:
 
     for block in result.blocks:
         kind_emoji = {
-            "commitment": "\\u26a0\\ufe0f",
-            "task": "\\u23f1\\ufe0f",
-            "break": "\\u231a\\ufe0f",
-        }.get(block.kind, "\\u25cf")
+            "commitment": "⚠️",
+            "task": "⏱️",
+            "break": "⏸️",
+        }.get(block.kind, "●")
         with st.container(border=True):
             c1, c2, c3 = st.columns([2, 2, 2])
             c1.write(f"{kind_emoji} **{block.title}**")

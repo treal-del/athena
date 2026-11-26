@@ -74,9 +74,8 @@ def main() -> None:
             st.caption(f"Database path: `{DB_PATH}`")
             st.caption("Data stays on your machine by default.")
         st.markdown(
-            "**v0.2:** AI Chat page with conversational interface, tool "
-            "permissions, and memory context. "
-            "No AI provider configured by default — deterministic responses."
+            "**v0.2:** Streamlit-native UI with scheduler, projects, "
+            "and local-first data storage."
         )
 
     page_fn = PAGES[selection]

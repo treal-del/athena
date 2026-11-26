@@ -259,9 +259,6 @@ def chat_page() -> None:
     # --- Provider status message -------------------------------------------
     provider_name = provider.provider_name
     st.info(f"AI provider: `{provider_name}` (deterministic — no model call on v0.1)")
-    # --- Provider status message ----------------------------------------
-    provider_name = load_provider().provider_name
-    st.info(f"AI provider: `{provider_name}` (deterministic — no model call on v0.1)")
 
     # --- Chat message history ------------------------------------------
     if "chat_history" not in st.session_state:
@@ -304,13 +301,6 @@ def chat_page() -> None:
                 tool_permissions=set(tool_names),
                 context_limit=50,
             )
-        with st.spinner("Thinking…"):
-            response = load_provider().chat(
-                [{"role": "user", "content": user_input}],
-                tools=list(TOOLS.values()),
-                tool_permissions=set(tool_names),
-                context_limit=50,
-            )
 
             if response.tool_calls:
                 st.markdown("### 🔧 Tool calls")
@@ -334,4 +324,3 @@ def chat_page() -> None:
                 "role": "assistant",
                 "content": response.text,
             })
-    return [TOOLS[name] for name in sorted(approved)]

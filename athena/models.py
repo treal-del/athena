@@ -100,7 +100,7 @@ class MemoryBase(BaseModel):
     @field_validator("kind")
     @classmethod
     def _validate_kind(cls, v: str) -> str:
-        allowed = {"profile_fact", "goal", "event", "knowledge_note"}
+        allowed = {"profile_fact", "goal", "event", "knowledge_note", "task", "user_query"}
         if v not in allowed:
             raise ValueError(f"kind must be one of {sorted(allowed)}")
         return v

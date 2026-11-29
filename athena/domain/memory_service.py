@@ -20,7 +20,7 @@ from typing import Optional, Sequence
 from ..database import execute, query_one, query_all
 from ..models import Memory, MemoryCreate, MemoryUpdate
 
-VALID_KINDS = ("profile_fact", "goal", "event", "knowledge_note")
+VALID_KINDS = ("profile_fact", "goal", "event", "knowledge_note", "task", "user_query")
 
 
 def _now_iso() -> str:
@@ -170,6 +170,46 @@ __all__ = [
     "update_memory",
     "approve_memory",
     "delete_memory",
+    "create_task_memory",
+    "create_query_memory",
     "VALID_KINDS",
 ]
+
+
+def create_task_memory(conn, title: str, description: str = "", priority: str = "medium",
+                       estimated_minutes: int = 0, due_date: str | None = None,
+                       status: str = "todo", source: str = "task_manager") -> Memory:
+    """Save a task as a memory so Athena can recall it later."""
+    content = f"Task: {title}"
+    if description:
+        content += f"\nDescription: {description}"
+    content += f"\nPriority: {priority}"
+    if estimated_minutes:
+        content += f"\nEstimated: {estimated_minutes} minutes"
+    if due_date:
+        content += f"\nDue: {due_date}"
+    content += f"\nStatus: {status}"
+
+    return create_memory(
+        conn,
+        MemoryCreate(
+            kind="task",
+            content=content,
+            source=source,
+            approved=True,
+        ),
+    )
+
+
+def create_query_memory(conn, query: str, source: str = "ai_chat") -> Memory:
+    """Save a user query as a memory so Athena can recall it later."""
+    return create_memory(
+        conn,
+        MemoryCreate(
+            kind="user_query",
+            content=query,
+            source=source,
+            approved=False,
+        ),
+    )
 

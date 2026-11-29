@@ -275,6 +275,16 @@ def chat_page() -> None:
         st.chat_message("user").markdown(user_input)
         st.session_state["chat_history"].append({"role": "user", "content": user_input})
 
+        # Save user query as memory
+        try:
+            conn = connect()
+            try:
+                memory_service.create_query_memory(conn, query=user_input, source="ai_chat")
+            finally:
+                conn.close()
+        except Exception:
+            pass
+
         # Retrieve context (reviewed memories)
         ctx_items = []
         query = st.session_state.get("last_query", "")

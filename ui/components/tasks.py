@@ -8,7 +8,8 @@ import streamlit as st
 
 from athena.database import connect
 from athena.domain import task_service
-from athena.models import TaskCreate, TaskUpdate
+from athena.domain import memory_service
+from athena.models import TaskCreate, TaskUpdate, MemoryCreate
 
 
 def tasks_page() -> None:
@@ -51,9 +52,19 @@ def tasks_page() -> None:
                                 status=status,
                             ),
                         )
-                        st.success("Task created.")
+                        memory_service.create_task_memory(
+                            conn,
+                            title=title.strip(),
+                            description=description,
+                            priority=priority,
+                            estimated_minutes=int(estimated),
+                            due_date=due,
+                            status=status,
+                            source="task_manager",
+                        )
                     finally:
                         conn.close()
+                    st.success("Task created and remembered.")
                     st.rerun()
 
     st.divider()

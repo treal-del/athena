@@ -27,7 +27,7 @@ def memory_page() -> None:
     with st.expander("Save a new memory", expanded=False):
         with st.form("add_memory_form", clear_on_submit=True):
             kind = st.selectbox(
-                "Kind", ["profile_fact", "goal", "event", "knowledge_note"], index=3
+                "Kind", ["profile_fact", "goal", "event", "knowledge_note", "task", "user_query"], index=3
             )
             content = st.text_area("Content *", max_chars=4000)
             source = st.text_input("Source (where did this come from?)", max_chars=500)
@@ -61,7 +61,7 @@ def memory_page() -> None:
     query = col1.text_input("Search keyword (content or source)", value="")
     kind_filter = col2.selectbox(
         "Filter by kind",
-        ["All", "profile_fact", "goal", "event", "knowledge_note"],
+        ["All", "profile_fact", "goal", "event", "knowledge_note", "task", "user_query"],
         index=0,
     )
     approved_only = st.checkbox("Approved only", value=False)
